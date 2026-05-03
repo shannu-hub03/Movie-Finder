@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ movie.title }}</title>
+
+    <style>
+        body {
+            background-color: #000;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+        }
+
+        img {
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        h3 {
+            color: #ff3d3d;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            background: red;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .back {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Back Button -->
+    <div class="back">
+        <a href="/">
+            <button class="btn">⬅ Back</button>
+        </a>
+    </div>
+
+    {% if movie %}
+
+        <!-- Poster -->
+        {% if movie.poster_path %}
+            <img src="https://image.tmdb.org/t/p/w300{{ movie.poster_path }}">
+        {% endif %}
+
+        <!-- Title -->
+        <h1>{{ movie.title }}</h1>
+
+        <!-- Rating -->
+        <p>⭐ {{ movie.vote_average }}</p>
+
+        <!-- Release Date -->
+        <p>📅 {{ movie.release_date }}</p>
+
+        <!-- 🔥 NEW: Overview Heading -->
+        <h3>📖 Overview</h3>
+        <p>{{ movie.overview }}</p>
+
+        <!-- Trailer -->
+        {% if trailer %}
+            <a href="{{ trailer }}" target="_blank">
+                <button class="btn">▶ Watch Trailer</button>
+            </a>
+        {% else %}
+            <p>No trailer available</p>
+        {% endif %}
+
+    {% else %}
+
+        <h2>⚠️ Movie not found</h2>
+
+    {% endif %}
+
+</body>
+</html>

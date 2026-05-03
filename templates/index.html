@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movie Finder</title>
+
+    <style>
+        body {
+            background-color: #141414;
+            color: white;
+            font-family: Arial;
+            margin: 0;
+        }
+
+        /* 🔝 Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 30px;
+            background: #111;
+        }
+
+        .logo {
+            color: red;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        /* 🎯 Center */
+        .container {
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        input {
+            padding: 10px;
+            width: 250px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: red;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .languages a {
+            display: inline-block;
+            margin: 15px;
+            padding: 15px 25px;
+            background: #222;
+            border-radius: 10px;
+            text-decoration: none;
+            color: white;
+            transition: 0.3s;
+        }
+
+        .languages a:hover {
+            background: red;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">🎬 MovieFinder</div>
+</div>
+
+<div class="container">
+
+    <h1>Search Movies</h1>
+
+    <form action="/search">
+        <input type="text" name="q" placeholder="Search..." required>
+        <button>Search</button>
+    </form>
+
+    <div class="languages">
+        <h2>Select Language</h2>
+        <a href="/te">Telugu</a>
+        <a href="/hi">Hindi</a>
+        <a href="/en">English</a>
+    </div>
+
+</div>
+
+</body>
+</html>

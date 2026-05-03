@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Movies</title>
+
+    <style>
+        body {
+            background-color: #0f0f0f;
+            color: white;
+            font-family: Arial;
+            margin: 0;
+        }
+
+        /* 🔝 Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #111;
+            padding: 15px 30px;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: red;
+            text-decoration: none;
+        }
+
+        .search input {
+            padding: 8px;
+            border-radius: 5px;
+            border: none;
+        }
+
+        .search button {
+            padding: 8px 12px;
+            background: red;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        h1 {
+            margin-left: 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .card {
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: scale(1.1);
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .info {
+            margin-top: 8px;
+        }
+
+        .stars {
+            color: gold;
+        }
+
+        .pagination {
+            text-align: center;
+            margin: 20px;
+        }
+
+        .pagination a {
+            margin: 5px;
+            padding: 8px 12px;
+            background: red;
+            border-radius: 5px;
+            color: white;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <a href="/" class="logo">🎬 MovieFinder</a>
+
+    <form action="/search" class="search">
+        <input type="text" name="q" placeholder="Search movies...">
+        <button>Search</button>
+    </form>
+</div>
+
+<h1>{{ language.title() }} {{ category.title() }} Movies</h1>
+
+<div class="grid">
+{% for movie in movies %}
+<div class="card">
+    <a href="/movie/{{ movie.id }}" style="text-decoration:none; color:white;">
+
+        {% if movie.img %}
+        <img src="{{ movie.img }}">
+        {% endif %}
+
+        <div class="info">
+            <h4>{{ movie.name }}</h4>
+            <div class="stars">⭐ {{ movie.rating }}</div>
+        </div>
+
+    </a>
+</div>
+{% endfor %}
+</div>
+
+<div class="pagination">
+    {% if page > 1 %}
+        <a href="/{{ language }}/{{ category }}?page={{ page-1 }}">⬅ Prev</a>
+    {% endif %}
+    <a href="/{{ language }}/{{ category }}?page={{ page+1 }}">Next ➡</a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Categories</title>
+
+    <style>
+        body {
+            background: #141414;
+            color: white;
+            font-family: Arial;
+            margin: 0;
+            text-align: center;
+        }
+
+        /* 🔝 Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 30px;
+            background: #111;
+        }
+
+        .logo {
+            color: red;
+            font-size: 22px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        /* 🎬 Content */
+        .container {
+            margin-top: 100px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 25px;
+            margin: 15px;
+            background: #222;
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: red;
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- 🔝 Navbar -->
+<div class="navbar">
+    <a href="/" class="logo">🎬 MovieFinder</a>
+</div>
+
+<!-- 🎬 Category Buttons -->
+<div class="container">
+
+    <h1>{{ language.upper() }} Movies</h1>
+
+    <a href="/{{ language }}/action" class="btn">Action</a>
+    <a href="/{{ language }}/comedy" class="btn">Comedy</a>
+    <a href="/{{ language }}/horror" class="btn">Horror</a>
+
+</div>
+
+</body>
+</html>
