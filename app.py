@@ -4,19 +4,19 @@ import time
 import os
 from dotenv import load_dotenv
 
-# 🔐 Load .env file
+#  Load .env file
 load_dotenv()
 
 app = Flask(__name__)
 
-# 🔑 Get API key from .env
+#  Get API key from .env
 API_KEY = os.getenv("TMDB_API_KEY")
 
 BASE_URL = "https://api.themoviedb.org/3"
 IMAGE_BASE = "https://image.tmdb.org/t/p/w500"
 
 
-# 🔁 SAFE REQUEST (prevents crashes)
+#  SAFE REQUEST (prevents crashes)
 def safe_request(url, params):
     for i in range(3):
         try:
@@ -30,13 +30,13 @@ def safe_request(url, params):
     return {"results": [], "total_pages": 1}
 
 
-# 🏠 HOME
+#  HOME
 @app.route('/')
 def home():
     return render_template('index.html')
 
 
-# 🔍 SEARCH
+#  SEARCH
 @app.route('/search')
 def search():
     query = request.args.get("q", "")
@@ -70,13 +70,13 @@ def search():
                            category=query)
 
 
-# 🎬 CATEGORY
+#  CATEGORY
 @app.route('/<language>')
 def category(language):
     return render_template("category.html", language=language)
 
 
-# 🎥 MOVIES (WITH TELUGU FIX + FALLBACK)
+#  MOVIES (WITH TELUGU FIX + FALLBACK)
 @app.route('/<language>/<category>')
 def movies(language, category):
 
@@ -90,7 +90,7 @@ def movies(language, category):
 
     genre_id = genre_map.get(category.lower(), 28)
 
-    # 🎯 Try language filter
+    #  Try language filter
     params = {
         "api_key": API_KEY,
         "with_genres": genre_id,
@@ -104,7 +104,7 @@ def movies(language, category):
 
     fallback = False
 
-    # 🔁 If no movies → fallback to India
+    #  If no movies → fallback to India
     if not data.get("results"):
         fallback = True
         params.pop("with_original_language", None)
@@ -133,7 +133,7 @@ def movies(language, category):
                            fallback=fallback)
 
 
-# 🎬 MOVIE DETAILS
+#  MOVIE DETAILS
 @app.route('/movie/<int:movie_id>')
 def movie_details(movie_id):
 
@@ -157,6 +157,6 @@ def movie_details(movie_id):
     return render_template("details.html", movie=movie, trailer=trailer)
 
 
-# 🚀 RUN
+#  RUN
 if __name__ == "__main__":
     app.run(debug=True, port=5001)
